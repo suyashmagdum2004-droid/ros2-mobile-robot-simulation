@@ -1,36 +1,56 @@
 # ROS 2 Mobile Robot Simulation
 
-A learning and development project for building a differential-drive mobile robot in ROS 2 Humble, with simulation, sensor integration, mapping, and autonomous navigation.
+A learning and development project to design, simulate, and validate a differential-drive mobile robot using ROS 2. The planned system includes robot modelling, simulation, sensor integration, mapping, localization, and autonomous navigation.
+
+> **Project status:** Documentation and system planning are in progress. The robot model, simulation, SLAM, and Nav2 have not yet been implemented or verified. Status labels will be updated only after actual testing.
 
 ## Project goals
 
-- Create a differential-drive robot model using URDF/Xacro.
-- Simulate the robot in Gazebo.
-- Integrate LiDAR and wheel odometry.
-- Visualize the robot and sensor data in RViz2.
-- Generate a map using SLAM Toolbox.
-- Localize the robot and navigate to goals using Nav2.
+- Build a differential-drive robot model using URDF/Xacro.
+- Simulate the robot and its environment.
+- Integrate a 2D LiDAR and wheel odometry.
+- Visualize the robot, sensor data, and coordinate frames in RViz2.
+- Create an occupancy-grid map using SLAM Toolbox.
+- Localize the robot on a saved map.
+- Navigate to goals and evaluate obstacle handling using Nav2.
+- Document the design, tests, results, and limitations.
 
 ## Planned technology stack
 
-- Ubuntu 22.04
-- ROS 2 Humble
-- Python (rclpy) and C++ (rclcpp), where appropriate
-- URDF / Xacro
-- Gazebo Classic (initial simulation target)
-- RViz2
-- SLAM Toolbox
-- Nav2
+| Area | Planned technology |
+|---|---|
+| Operating system | Ubuntu 22.04 |
+| Robotics middleware | ROS 2 Humble |
+| Application languages | Python (rclpy) and C++ (rclcpp), as needed |
+| Robot description | URDF / Xacro |
+| Simulation | Gazebo Fortress with ROS integration, subject to environment verification |
+| Visualization | RViz2 |
+| Mapping | SLAM Toolbox |
+| Localization and navigation | Nav2 |
+| Build system | colcon / ament |
 
-## Planned repository structure
+**Simulator note:** Gazebo Classic reached end of life in January 2025. The project will investigate Gazebo Fortress first because it is the officially paired modern Gazebo release for ROS 2 Humble. The final installation and package compatibility must be verified before simulation development begins. See [Technical References](docs/references.md).
+
+## Repository structure
 
 ```text
 ros2-mobile-robot-simulation/
+├── .gitignore
+├── LICENSE
 ├── README.md
+├── CONTRIBUTING.md
 ├── docs/
-│   └── development-notes.md
-└── src/
-    └── my_robot_description/
+│   ├── development-notes.md
+│   ├── hardware-specifications.md
+│   ├── navigation-and-nav2.md
+│   ├── references.md
+│   ├── ros2-topics-and-interfaces.md
+│   ├── slam-and-mapping.md
+│   ├── system-architecture.md
+│   ├── testing-strategy.md
+│   └── tf-tree.md
+└── src/                         # Planned; not created yet
+    └── mobile_robot_description/
         ├── CMakeLists.txt
         ├── package.xml
         ├── launch/
@@ -39,27 +59,45 @@ ros2-mobile-robot-simulation/
         └── rviz/
 ```
 
-The structure will be expanded as each component is implemented and tested.
+The `src/` tree is a proposed future structure, not a set of files currently present in the repository.
+
+## Documentation guide
+
+| Document | What it covers |
+|---|---|
+| [Development notes](docs/development-notes.md) | Milestones, engineering decisions, and progress log |
+| [System architecture](docs/system-architecture.md) | Subsystems and expected data flow |
+| [Hardware specifications](docs/hardware-specifications.md) | Provisional robot hardware and measurements to collect |
+| [ROS 2 topics and interfaces](docs/ros2-topics-and-interfaces.md) | Planned topics, message types, and interface checks |
+| [TF frame tree](docs/tf-tree.md) | Planned coordinate frames and transform ownership |
+| [SLAM and mapping](docs/slam-and-mapping.md) | Mapping workflow and map quality checks |
+| [Navigation and Nav2](docs/navigation-and-nav2.md) | Autonomous navigation design and test scenarios |
+| [Testing strategy](docs/testing-strategy.md) | Staged verification and test record template |
+| [Technical references](docs/references.md) | Official documentation and compatibility resources |
+| [Contributing](CONTRIBUTING.md) | Guidelines for changes and validation |
 
 ## Development status
 
 | Component | Status |
 |---|---|
-| Project setup and documentation | In progress |
-| Differential-drive URDF | Planned |
+| Repository setup and planning documentation | Completed |
+| ROS 2 environment verification | Pending |
+| Differential-drive robot description | Planned |
 | Gazebo simulation | Planned |
-| LiDAR and odometry | Planned |
+| LiDAR and odometry integration | Planned |
 | SLAM mapping | Planned |
+| Localization | Planned |
 | Nav2 autonomous navigation | Planned |
+| Integration testing and demonstration | Planned |
 
-## Development environment
+## Getting started
 
-The initial target environment is ROS 2 Humble on Ubuntu 22.04. Commands and configuration will be documented as they are tested.
+The repository is currently documentation-only. There are no ROS 2 packages to build yet. Once the first package is added, this section will include verified installation, dependency, build, and launch commands.
 
-## How to build
+## Contribution
 
-Build instructions will be added after the ROS 2 package files and dependencies are committed.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. Documentation updates should distinguish clearly between planned work, implemented features, and tested results.
 
-## Notes
+## License
 
-This repository documents the development process. Features will be marked complete only after they have been implemented and tested.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
