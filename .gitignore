@@ -1,0 +1,43 @@
+# ROS 2 / colcon build artifacts
+build/
+install/
+log/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Python packaging artifacts
+*.egg-info/
+dist/
+wheels/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# ROS and simulation generated data
+*.bag
+*.db3
+*.mcap
+*.pcd
+*.ply
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local environment files
+.env
+.env.*
+!.env.example
