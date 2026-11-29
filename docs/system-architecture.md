@@ -4,7 +4,7 @@ This document describes the intended software architecture for the ROS 2 mobile 
 
 ## System overview
 
-The robot is intended to use a differential-drive base with simulated wheel odometry and a 2D LiDAR sensor. ROS 2 nodes will connect the robot description, simulation, sensor processing, mapping, localization, and navigation.
+The robot is intended to use a differential-drive base with simulated wheel odometry and a 2D LiDAR sensor. ROS 2 nodes will connect the robot description, Gazebo simulation, sensor processing, mapping, localization, and navigation.
 
 ## Planned data flow
 
@@ -16,14 +16,16 @@ flowchart TD
     C --> E[LiDAR sensor]
     D --> F[Robot state and TF]
     E --> G[Laser scan]
-    F --> H[SLAM / Localization]
+    F --> H[SLAM or localization]
     G --> H
     H --> I[Nav2]
-    I -->|navigation velocity commands| A
+    I -->|velocity commands| B
     F --> J[RViz2]
     G --> J
     H --> J
 ```
+
+The diagram shows the intended control and sensor flow. The exact controller, command topic, and message type will be confirmed during implementation.
 
 ## Main subsystems
 
@@ -31,7 +33,7 @@ flowchart TD
 Defines the robot links, joints, dimensions, wheel placement, and sensor mounting frames using URDF/Xacro.
 
 ### 2. Simulation
-Provides a virtual environment in which the robot model can be spawned and its motion and sensors can be evaluated.
+Provides a virtual environment in which the robot model can be spawned and its motion and sensors can be evaluated. Gazebo Fortress with ROS integration is the current target for the ROS 2 Humble baseline, subject to installation and compatibility verification. Gazebo Classic is not the default target because it reached end of life in January 2025.
 
 ### 3. Drive and odometry
 The differential-drive model receives velocity commands and provides odometry information. The exact controller and topic configuration will be documented after implementation.
@@ -84,3 +86,13 @@ Topic names and message types will be confirmed against the final configuration.
 - Use simulation time consistently when running in Gazebo.
 - Verify command velocity behaviour and emergency stopping before autonomous navigation tests.
 - Keep mapping, localization, and navigation configurations modular.
+- Record simulator, ROS 2, and package versions so the development environment can be reproduced.
+
+## Related documentation
+
+- [ROS 2 topics and interfaces](ros2-topics-and-interfaces.md)
+- [TF frame tree](tf-tree.md)
+- [SLAM and mapping](slam-and-mapping.md)
+- [Navigation and Nav2](navigation-and-nav2.md)
+- [Testing strategy](testing-strategy.md)
+- [Technical references](references.md)
