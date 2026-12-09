@@ -21,19 +21,21 @@ The project is being developed incrementally. Each subsystem will be documented,
 - [x] Define a staged testing strategy.
 - [x] Add license and contribution guidance.
 - [x] Add technical references and update the README repository tree.
+- [x] Create the first robot-description package files.
 - [ ] Record the exact Ubuntu, ROS 2, and simulator versions installed in the development environment.
 
 ### Milestone 2 — ROS 2 environment and workspace
 - [ ] Verify Ubuntu and ROS 2 installations.
-- [ ] Create the project colcon workspace.
-- [ ] Install and verify required dependencies.
-- [ ] Record environment setup and build instructions.
+- [ ] Build the robot-description package with colcon.
+- [ ] Resolve and record any missing dependencies.
+- [ ] Verify the package can be launched from the installed workspace.
 
 ### Milestone 3 — Robot description
-- [ ] Define the robot's base and wheel links.
-- [ ] Define joints and wheel geometry using measured or explicitly provisional values.
-- [ ] Add the LiDAR mounting frame.
-- [ ] Validate the robot description in RViz2.
+- [x] Create an initial chassis, wheel, caster, and LiDAR-link Xacro model using provisional values.
+- [ ] Confirm dimensions and inertial values.
+- [ ] Validate the Xacro and URDF output.
+- [ ] Visualize the robot in RViz2.
+- [ ] Inspect wheel joint axes and the TF tree.
 
 ### Milestone 4 — Simulation
 - [ ] Confirm the Gazebo release and ROS integration packages.
@@ -64,6 +66,7 @@ The project is being developed incrementally. Each subsystem will be documented,
 - Test each subsystem independently before integrating it with the navigation stack.
 - Use ROS 2 Humble as the initial middleware baseline.
 - Investigate Gazebo Fortress as the simulator pairing for Humble; do not default to Gazebo Classic because it reached end of life in January 2025.
+- The initial robot geometry and inertial values are provisional placeholders. They must be reviewed before being used for physics simulation or physical hardware.
 - Mark a feature complete only after its implementation has been checked.
 
 ## Progress log
@@ -72,11 +75,13 @@ The project is being developed incrementally. Each subsystem will be documented,
 |---|---|
 | 2026-11-24 | Created the repository overview and initial development documentation. |
 | 2026-11-29 | Completed the first documentation set, added license and contribution guidance, added technical references, and updated repository navigation and simulator compatibility notes. |
+| 2026-12-09 | Added the initial mobile_robot_description package scaffold, provisional differential-drive Xacro model, and display launch file. Build and RViz validation remain pending. |
 
 ## Current verified state
 
 - The repository contains project planning and technical documentation.
-- No robot description package, simulation world, ROS 2 application node, SLAM configuration, or Nav2 configuration has been implemented yet.
+- The first robot-description package files are committed, but no ROS 2 build or RViz validation has yet been performed.
+- No simulation world, drive controller, simulated LiDAR, SLAM configuration, or Nav2 configuration has been implemented.
 - No simulation, mapping, navigation, or integration test is claimed as passed.
 
 ## Status policy
