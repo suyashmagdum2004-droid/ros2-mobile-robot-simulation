@@ -2,7 +2,7 @@
 
 A learning and development project to design, simulate, and validate a differential-drive mobile robot using ROS 2. The planned system includes robot modelling, simulation, sensor integration, mapping, localization, and autonomous navigation.
 
-> **Project status:** Documentation and system planning are in progress. The robot model, simulation, SLAM, and Nav2 have not yet been implemented or verified. Status labels will be updated only after actual testing.
+> **Project status:** The first robot-description package scaffold and a provisional Xacro model have been added. They have not yet been built or visualized in a ROS 2 environment. Simulation, SLAM, and Nav2 remain planned.
 
 ## Project goals
 
@@ -49,17 +49,15 @@ ros2-mobile-robot-simulation/
 │   ├── system-architecture.md
 │   ├── testing-strategy.md
 │   └── tf-tree.md
-└── src/                         # Planned; not created yet
+└── src/
     └── mobile_robot_description/
         ├── CMakeLists.txt
         ├── package.xml
         ├── launch/
-        ├── urdf/
-        ├── worlds/
-        └── rviz/
+        │   └── display.launch.py
+        └── urdf/
+            └── mobile_robot.urdf.xacro
 ```
-
-The `src/` tree is a proposed future structure, not a set of files currently present in the repository.
 
 ## Documentation guide
 
@@ -76,23 +74,47 @@ The `src/` tree is a proposed future structure, not a set of files currently pre
 | [Technical references](docs/references.md) | Official documentation and compatibility resources |
 | [Contributing](CONTRIBUTING.md) | Guidelines for changes and validation |
 
+## Robot description package
+
+The first package is `mobile_robot_description`. It currently contains:
+
+- A ROS 2 ament_cmake package manifest and build file.
+- A provisional differential-drive robot model in Xacro.
+- A launch file that starts robot_state_publisher, joint_state_publisher_gui, and RViz2.
+
+The model includes a chassis, two continuous wheel joints, a fixed caster, and a LiDAR mounting link. Its dimensions and inertial values are illustrative starting values, not measured hardware specifications. Update them when the design is finalized.
+
+## Build and display
+
+The following commands are the intended first validation procedure for an Ubuntu 22.04 / ROS 2 Humble environment. They have not yet been run against this repository.
+
+```bash
+source /opt/ros/humble/setup.bash
+cd ~/ros2-mobile-robot-simulation
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --symlink-install
+source install/setup.bash
+ros2 launch mobile_robot_description display.launch.py
+```
+
+When RViz2 opens, set the Fixed Frame to `base_footprint` and add a **RobotModel** display if it is not already shown. The Joint State Publisher GUI should allow the wheel joints to be moved for a basic model inspection.
+
+If the repository is stored in a different directory, replace the `cd` path accordingly. Install missing ROS dependencies before building. Record any errors and the exact environment so the package can be corrected reproducibly.
+
 ## Development status
 
 | Component | Status |
 |---|---|
 | Repository setup and planning documentation | Completed |
-| ROS 2 environment verification | Pending |
-| Differential-drive robot description | Planned |
+| Robot description package scaffold | Created; build not yet verified |
+| Provisional differential-drive Xacro model | Created; visualization not yet verified |
+| ROS 2 environment and package build | Pending |
 | Gazebo simulation | Planned |
 | LiDAR and odometry integration | Planned |
 | SLAM mapping | Planned |
 | Localization | Planned |
 | Nav2 autonomous navigation | Planned |
 | Integration testing and demonstration | Planned |
-
-## Getting started
-
-The repository is currently documentation-only. There are no ROS 2 packages to build yet. Once the first package is added, this section will include verified installation, dependency, build, and launch commands.
 
 ## Contribution
 
