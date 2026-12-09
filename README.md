@@ -50,13 +50,22 @@ ros2-mobile-robot-simulation/
 │   ├── testing-strategy.md
 │   └── tf-tree.md
 └── src/
-    └── mobile_robot_description/
+    ├── mobile_robot_description/
+    │   ├── CMakeLists.txt
+    │   ├── package.xml
+    │   ├── launch/
+    │   │   └── display.launch.py
+    │   ├── rviz/
+    │   │   └── display.rviz
+    │   └── urdf/
+    │       └── mobile_robot.urdf.xacro
+    └── mobile_robot_gazebo/
         ├── CMakeLists.txt
         ├── package.xml
         ├── launch/
-        │   └── display.launch.py
-        └── urdf/
-            └── mobile_robot.urdf.xacro
+        │   └── simulation.launch.py
+        └── worlds/
+            └── empty.world
 ```
 
 ## Documentation guide
@@ -84,6 +93,15 @@ The first package is `mobile_robot_description`. It currently contains:
 
 The model includes a chassis, two continuous wheel joints, a fixed caster, and a LiDAR mounting link. Its dimensions and inertial values are illustrative starting values, not measured hardware specifications. Update them when the design is finalized.
 
+## Gazebo Classic simulation package
+
+The `mobile_robot_gazebo` package has now been added. It contains:
+
+- A basic Gazebo Classic SDF world with a ground plane, sun, and physics settings.
+- A launch file that starts Gazebo Classic, starts robot_state_publisher, and requests the robot spawn through the `gazebo_ros` spawn entity tool.
+
+This is the initial spawn scaffold only. The robot does not yet have a configured differential-drive plugin or simulated LiDAR plugin, so motion and sensor simulation are not implemented.
+
 ## Build and display
 
 The following commands are the intended build and display procedure for an Ubuntu 22.04 / ROS 2 Humble environment:
@@ -96,6 +114,14 @@ colcon build --symlink-install
 source install/setup.bash
 ros2 launch mobile_robot_description display.launch.py
 ```
+
+To launch the Gazebo Classic world and attempt to spawn the robot:
+
+```bash
+ros2 launch mobile_robot_gazebo simulation.launch.py
+```
+
+The first Gazebo launch is a validation step. Confirm that the robot appears on the ground plane and check the terminal for spawn errors before moving on to simulation plugins.
 
 When RViz2 opens, set the Fixed Frame to `base_footprint` and add a **RobotModel** display if it is not already shown. The Joint State Publisher GUI should allow the wheel joints to be moved for a basic model inspection.
 
@@ -117,7 +143,8 @@ This verifies that Gazebo Classic and its ROS integration packages are discovera
 | Provisional differential-drive Xacro model | Created and visually inspected in RViz2 |
 | ROS 2 Humble environment | Verified by user |
 | Gazebo Classic 11 and ROS integration packages | Installed and package-discovery verified |
-| Gazebo world and robot spawn | Pending |
+| Gazebo Classic world and spawn launch scaffold | Created; runtime test pending |
+| Robot spawn in Gazebo Classic | Pending |
 | Differential-drive simulation | Planned |
 | Simulated LiDAR and odometry | Planned |
 | SLAM mapping | Planned |
