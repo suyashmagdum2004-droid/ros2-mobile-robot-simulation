@@ -1,6 +1,6 @@
 # Technical References
 
-This page collects primary documentation and project resources for the planned ROS 2 mobile robot simulation. These references are learning and implementation resources; listing a source does not mean that the related feature has already been implemented.
+This page collects primary documentation and project resources for the ROS 2 mobile robot simulation. These references are learning and implementation resources; listing a source does not mean that the related feature has already been implemented.
 
 ## ROS 2 Humble
 
@@ -13,14 +13,15 @@ This page collects primary documentation and project resources for the planned R
 - [robot_state_publisher](https://github.com/ros/robot_state_publisher) — publishes robot link transforms from a robot description and joint states.
 - [tf2 documentation](https://docs.ros.org/en/humble/Concepts/Intermediate/About-Tf2.html) — coordinate frames and transform concepts.
 
-## Gazebo simulation
+## Gazebo Classic 11
 
-- [Gazebo documentation](https://gazebosim.org/docs/) — documentation for modern Gazebo.
-- [Installing Gazebo with ROS](https://gazebosim.org/docs/fortress/ros_installation/) — ROS/Gazebo installation and compatibility guidance for Fortress.
-- [ROS 2 integration with Gazebo](https://gazebosim.org/docs/fortress/ros2_integration/) — communication between ROS 2 and Gazebo through the integration packages.
-- [Gazebo Classic end-of-life notice](https://classic.gazebosim.org/tutorials/?tut=ros2_overview) — Gazebo Classic reached end of life in January 2025.
+- [Gazebo Classic documentation](https://classic.gazebosim.org/) — Gazebo Classic tutorials and reference material.
+- [Gazebo Classic ROS 2 overview](https://classic.gazebosim.org/tutorials/?tut=ros2_overview) — overview of using Gazebo Classic with ROS 2.
+- [gazebo_ros_pkgs repository](https://github.com/ros-simulation/gazebo_ros_pkgs) — ROS integration packages, launch utilities, and Gazebo Classic plugins.
+- [gazebo_ros_pkgs documentation](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/ros2) — ROS 2 branch and package-specific resources.
+- [ROS 2 Humble package index: gazebo_ros](https://index.ros.org/p/gazebo_ros/) — package metadata and distribution information.
 
-**Project compatibility decision:** ROS 2 Humble is the target distribution. Gazebo Fortress is the intended modern Gazebo pairing to investigate first because it is the officially paired Gazebo release for Humble. The exact packages and installation will be verified in the development environment before implementation. Gazebo Classic is not the default target because it is end of life.
+**Project compatibility decision:** The selected environment is ROS 2 Humble with Gazebo Classic 11 and `gazebo_ros_pkgs`. On 2026-12-09, the development machine reported Gazebo 11.10.2 and ROS package discovery for `gazebo_ros` and `gazebo_ros_pkgs`. Gazebo Classic is end-of-life, but remains the chosen simulator for this project. Gazebo Sim / Ignition and `ros_gz` are not part of the selected stack.
 
 ## Mapping and navigation
 
@@ -37,10 +38,10 @@ This page collects primary documentation and project resources for the planned R
 
 ## How references are used
 
-1. Prefer documentation matching ROS 2 Humble and the selected simulator version.
+1. Prefer documentation matching ROS 2 Humble and Gazebo Classic 11.
 2. Check package compatibility before installing dependencies.
 3. Record the exact package versions and commands that are actually used.
 4. Link implementation decisions to the relevant documentation where useful.
 5. Recheck links and compatibility when the environment or ROS distribution changes.
 
-Last reviewed: 2026-11-29.
+Last reviewed: 2026-12-09.
