@@ -5,12 +5,13 @@ from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
+    package_share = FindPackageShare("mobile_robot_description")
+
     robot_description_file = PathJoinSubstitution(
-        [
-            FindPackageShare("mobile_robot_description"),
-            "urdf",
-            "mobile_robot.urdf.xacro",
-        ]
+        [package_share, "urdf", "mobile_robot.urdf.xacro"]
+    )
+    rviz_config_file = PathJoinSubstitution(
+        [package_share, "rviz", "display.rviz"]
     )
 
     robot_description = Command(["xacro ", robot_description_file])
@@ -40,6 +41,7 @@ def generate_launch_description():
         executable="rviz2",
         name="rviz2",
         output="screen",
+        arguments=["-d", rviz_config_file],
     )
 
     return LaunchDescription([robot_state_publisher, joint_state_publisher, rviz])
