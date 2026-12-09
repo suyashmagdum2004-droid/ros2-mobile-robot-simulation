@@ -2,7 +2,7 @@
 
 A learning and development project to design, simulate, and validate a differential-drive mobile robot using ROS 2. The planned system includes robot modelling, simulation, sensor integration, mapping, localization, and autonomous navigation.
 
-> **Project status:** The first robot-description package scaffold and a provisional Xacro model have been added. They have not yet been built or visualized in a ROS 2 environment. Simulation, SLAM, and Nav2 remain planned.
+> **Project status:** The first robot-description package scaffold and a provisional Xacro model have been added. The model has been opened in RViz2. Gazebo Classic 11 and its ROS integration packages are installed in the development environment; the robot has not yet been spawned in Gazebo. Simulation, SLAM, and Nav2 remain in progress or planned.
 
 ## Project goals
 
@@ -15,21 +15,21 @@ A learning and development project to design, simulate, and validate a different
 - Navigate to goals and evaluate obstacle handling using Nav2.
 - Document the design, tests, results, and limitations.
 
-## Planned technology stack
+## Technology stack
 
-| Area | Planned technology |
+| Area | Technology |
 |---|---|
 | Operating system | Ubuntu 22.04 |
 | Robotics middleware | ROS 2 Humble |
-| Application languages | Python (rclpy) and C++ (rclcpp), as needed |
+| Simulator | Gazebo Classic 11 |
+| ROS-Gazebo integration | `gazebo_ros_pkgs` |
 | Robot description | URDF / Xacro |
-| Simulation | Gazebo Fortress with ROS integration, subject to environment verification |
 | Visualization | RViz2 |
-| Mapping | SLAM Toolbox |
-| Localization and navigation | Nav2 |
+| Mapping | SLAM Toolbox (planned) |
+| Localization and navigation | Nav2 (planned) |
 | Build system | colcon / ament |
 
-**Simulator note:** Gazebo Classic reached end of life in January 2025. The project will investigate Gazebo Fortress first because it is the officially paired modern Gazebo release for ROS 2 Humble. The final installation and package compatibility must be verified before simulation development begins. See [Technical References](docs/references.md).
+**Simulator decision:** This project uses Gazebo Classic 11 with `gazebo_ros_pkgs`, matching the simulator installed and verified in the development environment on 2026-12-09. Gazebo Classic is a legacy, end-of-life simulator, but it is retained as the explicit target for this learning project. Gazebo Sim / Ignition and `ros_gz` are not part of the project stack.
 
 ## Repository structure
 
@@ -86,7 +86,7 @@ The model includes a chassis, two continuous wheel joints, a fixed caster, and a
 
 ## Build and display
 
-The following commands are the intended first validation procedure for an Ubuntu 22.04 / ROS 2 Humble environment. They have not yet been run against this repository.
+The following commands are the intended build and display procedure for an Ubuntu 22.04 / ROS 2 Humble environment:
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -99,18 +99,27 @@ ros2 launch mobile_robot_description display.launch.py
 
 When RViz2 opens, set the Fixed Frame to `base_footprint` and add a **RobotModel** display if it is not already shown. The Joint State Publisher GUI should allow the wheel joints to be moved for a basic model inspection.
 
-If the repository is stored in a different directory, replace the `cd` path accordingly. Install missing ROS dependencies before building. Record any errors and the exact environment so the package can be corrected reproducibly.
+## Gazebo Classic environment check
+
+The development machine was checked on 2026-12-09:
+
+- `gazebo --version` reported Gazebo Classic **11.10.2**.
+- `ros2 pkg list` included `gazebo_ros`, `gazebo_ros_pkgs`, and `gazebo_ros2_control`.
+
+This verifies that Gazebo Classic and its ROS integration packages are discoverable. It does **not** yet verify that this robot can spawn, move, or publish simulated sensor data in Gazebo.
 
 ## Development status
 
 | Component | Status |
 |---|---|
 | Repository setup and planning documentation | Completed |
-| Robot description package scaffold | Created; build not yet verified |
-| Provisional differential-drive Xacro model | Created; visualization not yet verified |
-| ROS 2 environment and package build | Pending |
-| Gazebo simulation | Planned |
-| LiDAR and odometry integration | Planned |
+| Robot description package scaffold | Created |
+| Provisional differential-drive Xacro model | Created and visually inspected in RViz2 |
+| ROS 2 Humble environment | Verified by user |
+| Gazebo Classic 11 and ROS integration packages | Installed and package-discovery verified |
+| Gazebo world and robot spawn | Pending |
+| Differential-drive simulation | Planned |
+| Simulated LiDAR and odometry | Planned |
 | SLAM mapping | Planned |
 | Localization | Planned |
 | Nav2 autonomous navigation | Planned |
