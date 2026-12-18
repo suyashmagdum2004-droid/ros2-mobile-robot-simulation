@@ -2,7 +2,7 @@
 
 A learning and development project to design, simulate, and validate a differential-drive mobile robot using ROS 2. The planned system includes robot modelling, simulation, sensor integration, mapping, localization, and autonomous navigation.
 
-> **Project status:** The first robot-description package scaffold and a provisional Xacro model have been added. The model has been opened in RViz2. Gazebo Classic 11 and its ROS integration packages are installed in the development environment; the robot has not yet been spawned in Gazebo. Simulation, SLAM, and Nav2 remain in progress or planned.
+> **Project status:** The provisional robot model has been inspected in RViz2 and successfully spawned in Gazebo Classic by the user. A Gazebo Classic differential-drive plugin is now configured in the Xacro model. Runtime movement and odometry checks are the next validation step; LiDAR simulation, SLAM, and Nav2 remain planned.
 
 ## Project goals
 
@@ -100,7 +100,7 @@ The `mobile_robot_gazebo` package has now been added. It contains:
 - A basic Gazebo Classic SDF world with a ground plane, sun, and physics settings.
 - A launch file that starts Gazebo Classic, starts robot_state_publisher, and requests the robot spawn through the `gazebo_ros` spawn entity tool.
 
-This is the initial spawn scaffold only. The robot does not yet have a configured differential-drive plugin or simulated LiDAR plugin, so motion and sensor simulation are not implemented.
+The robot model now includes a Gazebo Classic `gazebo_ros_diff_drive` plugin configured for `/cmd_vel` (`geometry_msgs/msg/Twist`) and `/odom` (`nav_msgs/msg/Odometry`). The plugin is configured to publish the `odom` to `base_footprint` transform. These interfaces still require runtime verification. A simulated LiDAR plugin has not yet been added.
 
 ## Build and display
 
@@ -121,7 +121,7 @@ To launch the Gazebo Classic world and attempt to spawn the robot:
 ros2 launch mobile_robot_gazebo simulation.launch.py
 ```
 
-The first Gazebo launch is a validation step. Confirm that the robot appears on the ground plane and check the terminal for spawn errors before moving on to simulation plugins.
+The user has confirmed that the robot spawns in Gazebo Classic. After rebuilding, relaunch Gazebo to validate the differential-drive plugin.
 
 When RViz2 opens, set the Fixed Frame to `base_footprint` and add a **RobotModel** display if it is not already shown. The Joint State Publisher GUI should allow the wheel joints to be moved for a basic model inspection.
 
@@ -132,7 +132,7 @@ The development machine was checked on 2026-12-09:
 - `gazebo --version` reported Gazebo Classic **11.10.2**.
 - `ros2 pkg list` included `gazebo_ros`, `gazebo_ros_pkgs`, and `gazebo_ros2_control`.
 
-This verifies that Gazebo Classic and its ROS integration packages are discoverable. It does **not** yet verify that this robot can spawn, move, or publish simulated sensor data in Gazebo.
+The user subsequently confirmed that the robot spawns in Gazebo Classic. Differential-drive movement and odometry still require testing.
 
 ## Development status
 
@@ -144,8 +144,9 @@ This verifies that Gazebo Classic and its ROS integration packages are discovera
 | ROS 2 Humble environment | Verified by user |
 | Gazebo Classic 11 and ROS integration packages | Installed and package-discovery verified |
 | Gazebo Classic world and spawn launch scaffold | Created; runtime test pending |
-| Robot spawn in Gazebo Classic | Pending |
-| Differential-drive simulation | Planned |
+| Robot spawn in Gazebo Classic | User-confirmed working |
+| Differential-drive plugin configuration | Added; runtime test pending |
+| Differential-drive movement and odometry | Configured; runtime test pending |
 | Simulated LiDAR and odometry | Planned |
 | SLAM mapping | Planned |
 | Localization | Planned |
