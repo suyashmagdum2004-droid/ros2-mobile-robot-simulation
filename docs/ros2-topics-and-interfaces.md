@@ -6,8 +6,8 @@ This document is a planning reference for the ROS 2 interfaces expected in the m
 
 | Topic | Expected message type | Purpose | Status |
 |---|---|---|---|
-| `/cmd_vel` | `geometry_msgs/msg/Twist` | Linear and angular velocity command | Planned |
-| `/odom` | `nav_msgs/msg/Odometry` | Estimated robot motion | Planned |
+| `/cmd_vel` | `geometry_msgs/msg/Twist` | Linear and angular velocity command to the Gazebo Classic differential-drive plugin | Configured; runtime test pending |
+| `/odom` | `nav_msgs/msg/Odometry` | Wheel-based odometry published by the Gazebo Classic differential-drive plugin | Configured; runtime test pending |
 | `/scan` | `sensor_msgs/msg/LaserScan` | 2D LiDAR measurements | Planned |
 | `/tf` | `tf2_msgs/msg/TFMessage` | Dynamic coordinate transforms | Planned |
 | `/tf_static` | `tf2_msgs/msg/TFMessage` | Static coordinate transforms | Planned |
@@ -17,7 +17,7 @@ This document is a planning reference for the ROS 2 interfaces expected in the m
 
 ### Velocity command — `/cmd_vel`
 
-The velocity command is intended to carry:
+The Gazebo Classic differential-drive plugin is configured to subscribe to `/cmd_vel` using `geometry_msgs/msg/Twist`. The command carries:
 - `linear.x`: forward or backward velocity in metres per second.
 - `angular.z`: yaw rotation rate in radians per second.
 
@@ -25,7 +25,7 @@ Other components of the Twist message are expected to remain zero for a planar d
 
 ### Odometry — `/odom`
 
-The odometry message is expected to provide an estimate of the robot's pose and velocity. Its header frame is commonly `odom`, while its child frame is commonly `base_footprint` or `base_link`. The final choice must match the TF configuration.
+The Gazebo Classic differential-drive plugin is configured to publish `/odom` as `nav_msgs/msg/Odometry`, with `odom` as the odometry frame and `base_footprint` as the robot base frame. The plugin is also configured to publish the `odom` to `base_footprint` transform. Runtime topic and TF checks are still required.
 
 ### LiDAR scan — `/scan`
 
@@ -63,8 +63,10 @@ Controller and navigation packages can use different command message configurati
 
 ## Interface completion checklist
 
-- [ ] Confirm the velocity command topic and message type.
-- [ ] Confirm odometry topic, frame IDs, and publisher.
+- [x] Configure the velocity command topic and message type in the Gazebo Classic differential-drive plugin.
+- [ ] Verify `/cmd_vel` at runtime.
+- [x] Configure the odometry topic, frame IDs, and publisher in the Gazebo Classic differential-drive plugin.
+- [ ] Verify `/odom` and its TF at runtime.
 - [ ] Confirm LiDAR topic, frame ID, and scan configuration.
 - [ ] Confirm map topic and map frame.
 - [ ] Inspect dynamic and static TF publishers.
